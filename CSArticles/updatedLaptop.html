@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>CPL CV - Article Carl-o-Gotchi battery</title>
+    <title>CPL CV - Updating an old Laptop</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="" name="keywords">
     <meta content="" name="description">
@@ -82,8 +82,8 @@
 
     <!-- Page Header Start -->
     <div class="container-fluid page-header py-5 mb-5  " data-wow-delay="0.1s">
-        <div class="container text-center py-5"> <!-- TO DO add the apostrophe to the entire page which I do not currently have any cause this laptop cant do em -->
-            <h1 class="display-2 text-light mb-4 animated slideInDown">Turning my old laptop into a retro 2d developers dream</h1>
+        <div class="container text-center py-5"> 
+            <h1 class="display-2 text-light mb-4 animated slideInDown">Turning my old laptop into a retro 2d developer's dream</h1>
         </div>
     </div>
     <!-- Page Header End -->
@@ -100,7 +100,6 @@
                     <b>Software: </b>Completed (mostly)
                     </a>
                 </p>
-
                 <div class="col-lg-6">
                     <div class="row g-3 wow fadeIn" style="background-color: #222;">
                         <iframe src="/CSArticles/flyingswords/index.html" width="640" height="512"></iframe>
@@ -110,25 +109,134 @@
                     <div> <!--class="row g-3 mb-4"-->
                         <div> <!-- class="col-sm-8"-->
                             <p class="mb-0">
-                                In Uruguay, the country from whence I hail, there is a program which hopes to put a computer in front of every children. This allows for everyone to have access to the opportunity to develop their technological skills. 
+                                Do you know that feeling you get, when after not being in your childhood home for a long time you start rummaging through your old things and you find that one thing that you used to spend a lot of time with? That one thing that you remember having hours upon hours of fun. The thing that at some point, you are not quite sure why, but you stopped using? Having found it, have you ever thought "Huh, I could probably reuse this for something". In my case that item took the form of my mom's old laptop.
+                                
+                                This laptop is bad today's standards not great. It's got 30GB of storage space, 2GB of RAM, a 1.10GHz Intel Celeron from 2019 inside, and ran Ubuntu. Admitedly at the time it already was not the best laptop out there, 2GB of RAM was already not that much in 2019, let alone today where Windows struggles to run on 4GB, but that laptop's simplicity was magica to me. It produced one of the most clear experiences I have had with Ubuntu, where I spent multiple hours figuring out how it all worked, changing settings and just experimenting with freedom that I had not been able to see in the Windows machine I had access to at the time.
                             </p>
-                            <br>
                             <p class="mb-0">
-                                Thus having built the original model over the summer, this term I decided I wanted to
-                                finally give it a battery, in this article
-                                you will find both a full tutorial on how to make it and add the battery and an
-                                exploration on how the experience on how I added the battery
-                                and all the modifications that I had to do in order for it to work, along with plenty
-                                prototypes! The one that should be auto playing at the moment next to this
-                                is an extra that I built to gift to someone who said that they wanted the dog to be
-                                named Buddy and that is why it does not have the normal
-                                "Carl-o-Gotchi" text on boot.
+                                For many reasons, my mom stopped using this laptop, and it sat in a drawer for a couple of years, before it was briefly given a new life in her clinic, before it went back into the drawer. I had not seen this laptop in maybe 4 years, so imagine my surprise when I come back home for the winter break of my senior year of college, and find it nestled on top of some books. So I decided to turn this old laptop into a retro game developer's dream. Here I detail some of the things I did to it and what I hope to eventually do with it.
                             </p>
 
                         </div>
                     </div>
                 </div>
 
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <h2>Hardware</h2>
+                            <p class="mb-0">
+                                I have not really done that many changes to the hardware. The main thing that I have done was attach an 64GB SD card to it, with the goal of using it as my main storage system. Because my current personal PC is not able to format disks as ext4 (main linux file system), and the virtual machine software that I use does not detect connected SD cards I had to do a bit of edits to it once I got the OS installed (more on that in the software section). 
+                            </p>
+                        <h2>Software</h2>
+                        <h3>OS</h3>
+                            <p class="mb-0">
+                                I love RPi OS. I am unsure why exactly that is, since I find Ubuntu more useful for its applications in general robotics through <a href="https://www.ros.org" class="blue" target="_blank" rel="noopener noreferrer">ROS2</a>, but RPi OS is lightweight, simple and I just think it looks cool. As such, the first thing I did was download and image a pendrive with the <a href="https://www.raspberrypi.com/software/operating-systems/" class="blue" target="_blank" rel="noopener noreferrer">Raspberry Pi Desktop</a> image provided by Raspberry Pi Ltd, as this distribution of RPi OS allows for its installation on Intel based CPU's.
+                            </p>
+                    </div>
+                </div>
+                <div class="col-lg-6" >
+                    <div class="row g-3 mb-4">
+                        <img class="img-fluid bg-white w-100 mb-3" 
+                            src="../img/Carl-o-Gotchi/TamagotchiParts.webp"
+                            alt="Everything needed for this project laid out except for the solder iron, cables and casing">
+                        <h5>Electronics needed for this project</h5>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="row g-3 wow fadeIn" style="background-color: #222;">
+                        <iframe src="/CSArticles/flyingswords/index.html" width="640" height="512"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6" >
+                    <div> <!--class="row g-3 mb-4"-->
+                        <div> <!-- class="col-sm-8"-->
+                            <p class="mb-0">
+                                For the installation, I went by stages, I first tried installing it on an SD card connected to the Laptop. However, this particular laptop cannot boot from media connected on the SD card slot. So I tried editing the partition where the Ubuntu system was installed to be roughly half of what it used to be. On boot all drivers still worked, so I finally went through the installation process again and simply selected to erase the entire disk and replaced it with a 512mb EFI partition, a 4GB swap partition, and whatever was leftover (about 24gb) were left for the RPi OS.
+                            </p>
+                            <h3>Adding storage</h3>
+                           <p class="mb-0">
+                                As mentioned in hardware, I added a 64GB SD card to this machine, essentially tripling the available storage. To do this I installed gnome-disks, which as you may or may not know, is a GUI partition editor. With it I was able to set up the drive as ext4, and set it up so that it mounts the SD card to the system on boot. This way if I choose to store code on there, I do not have to open my filesystem and then open VSCode.
+                           </p>
+                           <h3>Pixelart/Software development tools</h3>
+                           <p class="mb-0">
+                                I really like <a href="https://pyxeledit.com" class="blue" target="_blank" rel="noopener noreferrer">PyxelEdit</a>, it is a pixelart tool mainly built for the creation of <abbr title="reusable drawings used for building environments in games">tilesets</abbr>. It is still currently in development, but it has in my opinion the most intuitive tools for making all sorts of pixelart projects, whether it be drawings, tilesets or even animations!<br>
+                           </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                            <p class="mb-0">
+                                 Regardless, because it is still in development, a native Linux port does not exist, so to fix this I installed two tools <a href="https://www.codeweavers.com" target="_blank" rel="noopener noreferrer" class="blue">Crossover</a> and <a href="https://www.winehq.org" class="blue" target="_blank" rel="noopener noreferrer" >Wine</a>. The <abbr title="Too Long Didn't Read">TLDR</abbr> of these tools is that Wine is a sort of translating tool between Windows and MacOS/Linux, it is open source and awesome. Crossover is a paid software created by <a href="https://www.codeweavers.com/about" target="_blank" rel="noopener noreferrer" class="blue">CodeWeavers</a>, which builds on top of Wine, making it slightly easier to install some applications, through its interface and including a lot of performance improvements over Wine. 
+                            </p>
+                            <p class="mb-0">
+                                In combination, installing both Wine and Crossover allows for the laptop to have access to as many applications as possible. This is because there are some applciations that do not work that well with pure Wine, and there are some that do not work that well with Crossover. PyxelEdit is one such app that is supported by Wine, but not by Crossover. So I downloaded the x64 windows installer for PyxelEdit, and installing it from terminal using the command "wine PyxelEdit..." with the ... being the rest of the name of the installer.
+                            </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3 mb-4">
+                        <img class="img-fluid bg-white w-100 mb-3" 
+                            src="../img/Carl-o-Gotchi/TamagotchiParts.webp"
+                            alt="Everything needed for this project laid out except for the solder iron, cables and casing">
+                        <h5>Electronics needed for this project</h5>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="row g-3 wow fadeIn" style="background-color: #222;">
+                        <iframe src="/CSArticles/flyingswords/index.html" width="640" height="512"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6" >
+                    <div> <!--class="row g-3 mb-4"-->
+                        <div> <!-- class="col-sm-8"-->
+                            <p class="mb-0">
+                                The final software I installed were 3 coding tools... kind of. The first one was <a href="https://code.visualstudio.com" class="blue" target="_blank" rel="noopener noreferrer">Visual Studio Code</a>. I do not think I need to talk more about VSCode, the two tools that I do need to talk about though are <a href="https://www.lexaloffle.com/pico-8.php" class="blue" target="_blank" rel="noopener noreferrer">Pico-8</a> and <a href="https://www.lexaloffle.com/picotron.php" class="blue" target="_blank" rel="noopener noreferrer">Picotron</a>! Both were created by <a href="https://www.lexaloffle.com/bbs/?tid=158414">zep</a>, but what are they?
+                           </p>
+                           <p class="mb-0">
+                                Pico-8 is a fantasy console. What this means is that it is a self contained 'emulator' for a fake console that never existed. Pico-8 allows users to make their own games, including sounds, sprites, backdrops; all of the parts that one would need to create a game essentially, directly on the software! It is however limited, you can program on it using the Lua programming language, but sprites are limited to 16x16 frames, and there is a limit of 8192 tokens (variables/commands) for example. That limitation however is what in my opinion makes it a fantastic engine to create someone's first games, be it for a game jam or anything of the sort. 
+                           </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                            <p class="mb-0">
+                                 Even if we can say that it is limited in its design, some great things have come out from it. For example the very first version of <a href="https://www.celestegame.com"class="blue" target="_blank" rel="noopener noreferrer">Celeste</a> was created using Pico-8! And people in the community psuh the boundaries of what was thought possible every day!
+                            </p>
+                           <p class="mb-0">
+                                Next to this text box there's the first game I tried creating using Pico-8. It is an attempt to replicate flappy bird, albeit not very good, but I did it to familiarize myself with the software. 
+                                <br> I created this game because when I found out about Pico-8, I was heavily debating the idea of pursuing video game creation as a carrer. Even if that is no longer the case, as I am now more interested in general electronics/robotics (as seen by some of my other posts), I think it is a great tool from which to learn basic programming concepts. And I have the hope to at some point soon make my own attempt at a physical Pico-8 console, which is something that has been seeing its rounds on the internet. 
+                            </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3 mb-4">
+                         <iframe src="/CSArticles/flyingswords/index.html" width="640" height="512"></iframe>
+                        <h5>FlyingSwords the game I created using Pico-8</h5>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3 wow fadeIn" style="background-color: #222;">
+                        <iframe src="/CSArticles/flyingswords/index.html" width="640" height="512"></iframe>
+                    </div>
+                </div>
+                <div class="col-lg-6" >
+                    <div> <!--class="row g-3 mb-4"-->
+                        <div> <!-- class="col-sm-8"-->
+                            <p class="mb-0">
+                                Picotron on the other hand is a fantasy workstation. Like Pico-8, we can say that it is an emulator of an older computer that also never existed. Whilst Pico-8 is primarily used for making games, Picotron has access to more resources, and thus one can use it for other things such as creating 3D drawings/animations; albeit still with the limitations of reduced hardware. 
+                           </p>
+                           <p class="mb-0">
+                                Concluding, even if my goal is no longer to make videogames, I am happy that I was able to give this laptop a second life. A lot of what I have done in my life so far has been using older hardware, and whenever I find something that I no longer use as much, I try to always think of how to find a new use for it. Because at the end of the day, we can sometimes be surprised by what might no longer "be of use". <br>However I think it should come as no surprise, that even if this laptop I repurposed is meant as a place to develop "fantasy software", I did write/coded the HTML for this entire post on it, which means that there are other use cases for it that I am hoping to explore soon!
+                            </p>
+                        </div>
+                    </div>
+                </div>
 
             </div> <!-- Main thing ends here-->
         </div>
@@ -137,7 +245,7 @@
 
 
     <!-- Footer Start -->
-    <div class="container-fluid bg-dark footer mt-5 py-5  " data-wow-delay="0.1s">
+    <div class="container-fluid bg-dark footer mt-5 py-5  " >
         <div class="container py-5">
             <div class="row g-5">
                 <div class="col-lg-3 col-md-6">
@@ -163,7 +271,7 @@
                 <div class="col-lg-3 col-md-6">
                     <h4 class="text mb-4 skyBlue">Preferred Contact Hours</h4>
                     <p class="mb-1">Monday - Friday</p>
-                    <h6 class="text-light">10:00 - 17:00 (10:00am - 05:00pm)</h6>
+                    <h6 class="text-light">8:00 - 20:00 (8:00am - 08:00pm)</h6>
                     <p class="mb-1">Saturday - Sunday</p>
                     <h6 class="text-light">13:00 - 18:00 (01:00pm - 06:00pm)</h6>
                 </div>
