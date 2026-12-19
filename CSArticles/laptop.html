@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>CPL CV - Updating an old Laptop</title>
+    <title>CPL CV - Halloween 2026</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="" name="keywords">
     <meta content="" name="description">
@@ -59,21 +59,8 @@
                         <a href="../about.html" class="nav-item nav-link">About</a>
                         <a href="../csProjects.html" class="nav-item nav-link active">CS Projects!</a>
                         <a href="../photography.html" class="nav-item nav-link">Photography</a>
-                        <!--  <div class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"> Other Pages</a>
-                            <div class="dropdown-menu bg-light rounded-0 m-0">
-                                <a href="404.html" class="dropdown-item">CS344</a>
-                                <a href="404.html" class="dropdown-item">Blog Article</a> Everything but about leads to 404 because its not built yet
-                                <a href="404.html" class="dropdown-item">Testimonial</a>
-                                <a href="404.html" class="dropdown-item">404 Page</a>
-                            </div>
-                        </div> -->
                     </div>
-                    <!-- Button doesnt work yes so we keep it commented for now
-                    <div class="border-start ps-4 d-none d-lg-block">
-                        <button type="button" class="btn btn-sm p-0"><i class="fa fa-search"></i></button>
-                    </div> 
-                    -->
+                    
                 </div>
             </nav>
         </div>
@@ -87,11 +74,18 @@
         </div>
     </div>
     <!-- Page Header End -->
-
-    <!-- Article Start -->
+     <!-- Article Start -->
     <div class="container-xxl py-5">
         <div class="container">
-            
+            <div class="row g-5"> <!-- Main thing starts here-->
+                <p>
+                    <a style="font-size: xx-large;"><b><u>Project Status:</u></b></a>
+                    <br>
+                    <b>Hardware: </b>Completed
+                    <br>
+                    <b>Software: </b>Completed
+                    </a>
+                </p>
                 <div class="col-lg-6">
                     <div class="row wow fadeIn" >
                         <img class="img-fluid bg-white w-100 mb-3" 
@@ -103,9 +97,9 @@
                 <div class="col-lg-6" data-wow-delay="0.5s">
                     <div> <!--class="row g-3 mb-4"-->
                         <div> <!-- class="col-sm-8"-->
-                            <p class="mb-0">
+                           <p class="mb-0">
                                 Do you know that feeling you get, when after not being in your childhood home for a long time you start rummaging through your old things and you find that one thing that you used to spend a lot of time with? That one thing that you remember having hours upon hours of fun. The thing that at some point, you are not quite sure why, but you stopped using? Having found it, have you ever thought "Huh, I could probably reuse this for something". In my case that item took the form of my mom's old laptop.
-                                <br>
+                                <br></br>
                                 This laptop is bad today's standards not great. It's got 30GB of storage space, 2GB of RAM, a 1.10GHz Intel Celeron from 2019 inside, and ran Ubuntu. Admitedly at the time it already was not the best laptop out there, 2GB of RAM was already not that much in 2019, let alone today where Windows struggles to run on 4GB, but that laptop's simplicity was magica to me. It produced one of the most clear experiences I have had with Ubuntu, where I spent multiple hours figuring out how it all worked, changing settings and just experimenting with freedom that I had not been able to see in the Windows machine I had access to at the time.
                             </p>
                         </div>
@@ -115,49 +109,81 @@
                 <div class="col-lg-6">
                     <div class="row g-3">
                         <h2>Hardware</h2>
-                        <p class="mb-0"> For many reasons, my mom stopped using this laptop, and it sat in a drawer for a couple of years, before it was briefly given a new life in her clinic, before it went back into the drawer. I had not seen this laptop in maybe 4 years, so imagine my surprise when I come back home for the winter break of my senior year of college, and find it nestled on top of some books. So I decided to turn this old laptop into a retro game developer's dream. Here I detail some of the things I did to it and what I hope to eventually do with it.</p>
-                            <p class="mb-0">
+                        <p class="mb-0"> For many reasons, my mom stopped using this laptop, and it sat in a drawer for a couple of years, before it was briefly given a new life in her clinic, before it went back into the drawer. I had not seen this laptop in maybe 4 years, so imagine my surprise when I come back home for the winter break of my senior year of college, and find it nestled on top of some books. So I decided to turn this old laptop into a retro game developer's dream. Here I detail some of the things I did to it and what I hope to eventually do with it.
+                        <br></br>
                                 I have not really done that many changes to the hardware. The main thing that I have done was attach an 64GB SD card to it, with the goal of using it as my main storage system. Because my current personal PC is not able to format disks as ext4 (main linux file system), and the virtual machine software that I use does not detect connected SD cards I had to do a bit of edits to it once I got the OS installed (more on that in the software section). 
                             </p>
-                        <h2>Software</h2>
-                        <h3>OS</h3>
-                            <p class="mb-0">
-                                I love RPi OS. I am unsure why exactly that is, since I find Ubuntu more useful for its applications in general robotics through <a href="https://www.ros.org" class="blue" target="_blank" rel="noopener noreferrer">ROS2</a>, but RPi OS is lightweight, simple and I just think it looks cool. As such, the first thing I did was download and image a pendrive with the <a href="https://www.raspberrypi.com/software/operating-systems/" class="blue" target="_blank" rel="noopener noreferrer">Raspberry Pi Desktop</a> image provided by Raspberry Pi Ltd, as this distribution of RPi OS allows for its installation on Intel based CPU's.
-                            </p>
-                            <p class="mb-0">
-                                For the installation, I went by stages, I first tried installing it on an SD card connected to the Laptop. However, this particular laptop cannot boot from media connected on the SD card slot. So I tried editing the partition where the Ubuntu system was installed to be roughly half of what it used to be. On boot all drivers still worked, so I finally went through the installation process again and simply selected to erase the entire disk and replaced it with a 512mb EFI partition, a 4GB swap partition, and whatever was leftover (about 24gb) were left for the RPi OS.
-                            </p>
+                        
                     </div>
                 </div>
                 <div class="col-lg-6" >
                     <div class="row g-3 mb-4">
+                        <img class="img-fluid bg-white w-100 mb-3" 
+                            src="../img/oldLaptop.jpeg"
+                            alt="laptop off">
+                        <h5>The Laptop I am working on</h5>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="row wow fadeIn" >
                         <img class="img-fluid bg-white w-100 mb-3" 
                             src="../img/updatedLaptop.jpeg"
                             alt="Laptop with a pendrive attached, flashing the Raspberry Pi Logo">
                         <h5>The Laptop being re-flashed with the new system</h5>
                     </div>
                 </div>
+                <div class="col-lg-6" data-wow-delay="0.5s">
+                    <div> <!--class="row g-3 mb-4"-->
+                        <div> <!-- class="col-sm-8"-->
+                            <h2>Software</h2>
+                        <h3>OS</h3>
+                            <p class="mb-0">
+                                I love RPi OS. I am unsure why exactly that is, since I find Ubuntu more useful for its applications in general robotics through <a href="https://www.ros.org" class="blue" target="_blank" rel="noopener noreferrer">ROS2</a>, but RPi OS is lightweight, simple and I just think it looks cool. As such, the first thing I did was download and image a pendrive with the <a href="https://www.raspberrypi.com/software/operating-systems/" class="blue" target="_blank" rel="noopener noreferrer">Raspberry Pi Desktop</a> image provided by Raspberry Pi Ltd, as this distribution of RPi OS allows for its installation on Intel based CPU's.
+                                For the installation, I went by stages, I first tried installing it on an SD card connected to the Laptop. However, this particular laptop cannot boot from media connected on the SD card slot. So I tried editing the partition where the Ubuntu system was installed to be roughly half of what it used to be. On boot all drivers still worked, so I finally went through the installation process again and simply selected to erase the entire disk and replaced it with a 512mb EFI partition, a 4GB swap partition, and whatever was leftover (about 24gb) were left for the RPi OS.
+                            </p>
+                        <h3>Adding storage</h3>
+                           <p class="mb-0">
+                                As mentioned in hardware, I added a 64GB SD card to this machine, essentially tripling the available storage. To do this I installed gnome-disks, which as you may or may not know, is a GUI partition editor. With it I was able to set up the drive as ext4, and set it up so that it mounts the SD card to the system on boot. This way if I choose to store code on there, I do not have to open my filesystem and then open VSCode.
+                           </p>
+                            
+                        </div>
+                    </div>
+                </div>
 
                 <div class="col-lg-6">
-                    <div class="row g-3 g-3 mb-4 ">
+                    <div class="row g-3">
+                           <h3>Pixelart/Software development tools</h3>
+                           <p class="mb-0">
+                                I really like <a href="https://pyxeledit.com" class="blue" target="_blank" rel="noopener noreferrer">PyxelEdit</a>, it is a pixelart tool mainly built for the creation of <abbr title="reusable drawings used for building environments in games">tilesets</abbr>. It is still currently in development, but it has in my opinion the most intuitive tools for making all sorts of pixelart projects, whether it be drawings, tilesets or even animations!<br>
+                           </p>
+                    </div>
+                </div>
+                <div class="col-lg-6" >
+                    <div class="row g-3 mb-4">
                         <img class="img-fluid bg-white w-100 mb-3" 
                             src="../img/pyxelEdit.png"
                             alt="An empty pixelart workspace">
                         <h5>PyxelEdit's Landing</h5>
                     </div>
                 </div>
-                <div class="col-lg-6" >
+                <div class="col-lg-6">
+                    <div class="row wow fadeIn" >
+                        <img class="img-fluid bg-white w-100 mb-3" 
+                            src="../img/Halloween2026/BoatAnimation.gif"
+                            alt="Boat sailing across the waves with a ray below it">
+                        <h5>Animation created with PyxelEdit</h5>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-wow-delay="0.5s">
                     <div> <!--class="row g-3 mb-4"-->
                         <div> <!-- class="col-sm-8"-->
-                            
-                            <h3>Adding storage</h3>
                            <p class="mb-0">
-                                As mentioned in hardware, I added a 64GB SD card to this machine, essentially tripling the available storage. To do this I installed gnome-disks, which as you may or may not know, is a GUI partition editor. With it I was able to set up the drive as ext4, and set it up so that it mounts the SD card to the system on boot. This way if I choose to store code on there, I do not have to open my filesystem and then open VSCode.
-                           </p>
-                           <h3>Pixelart/Software development tools</h3>
-                           <p class="mb-0">
-                                I really like <a href="https://pyxeledit.com" class="blue" target="_blank" rel="noopener noreferrer">PyxelEdit</a>, it is a pixelart tool mainly built for the creation of <abbr title="reusable drawings used for building environments in games">tilesets</abbr>. It is still currently in development, but it has in my opinion the most intuitive tools for making all sorts of pixelart projects, whether it be drawings, tilesets or even animations!<br>
-                           </p>
+                                 Regardless, because it is still in development, a native Linux port does not exist, so to fix this I installed two tools <a href="https://www.codeweavers.com" target="_blank" rel="noopener noreferrer" class="blue">Crossover</a> and <a href="https://www.winehq.org" class="blue" target="_blank" rel="noopener noreferrer" >Wine</a>. The <abbr title="Too Long Didn't Read">TLDR</abbr> of these tools is that Wine is a sort of translating tool between Windows and MacOS/Linux, it is open source and awesome. Crossover is a paid software created by <a href="https://www.codeweavers.com/about" target="_blank" rel="noopener noreferrer" class="blue">CodeWeavers</a>, which builds on top of Wine, making it slightly easier to install some applications, through its interface and including a lot of performance improvements over Wine. <br>
+                            </p>
+                            <p class="mb-0">
+                                In combination, installing both Wine and Crossover allows for the laptop to have access to as many applications as possible. This is because there are some applciations that do not work that well with pure Wine, and there are some that do not work that well with Crossover. PyxelEdit is one such app that is supported by Wine, but not by Crossover. So I downloaded the x64 windows installer for PyxelEdit, and installing it from terminal using the command "wine PyxelEdit..." with the ... being the rest of the name of the installer.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -165,12 +191,6 @@
                 <div class="col-lg-6">
                     <div class="row g-3">
                         <p class="mb-0">
-                                 Regardless, because it is still in development, a native Linux port does not exist, so to fix this I installed two tools <a href="https://www.codeweavers.com" target="_blank" rel="noopener noreferrer" class="blue">Crossover</a> and <a href="https://www.winehq.org" class="blue" target="_blank" rel="noopener noreferrer" >Wine</a>. The <abbr title="Too Long Didn't Read">TLDR</abbr> of these tools is that Wine is a sort of translating tool between Windows and MacOS/Linux, it is open source and awesome. Crossover is a paid software created by <a href="https://www.codeweavers.com/about" target="_blank" rel="noopener noreferrer" class="blue">CodeWeavers</a>, which builds on top of Wine, making it slightly easier to install some applications, through its interface and including a lot of performance improvements over Wine. 
-                            </p>
-                            <p class="mb-0">
-                                In combination, installing both Wine and Crossover allows for the laptop to have access to as many applications as possible. This is because there are some applciations that do not work that well with pure Wine, and there are some that do not work that well with Crossover. PyxelEdit is one such app that is supported by Wine, but not by Crossover. So I downloaded the x64 windows installer for PyxelEdit, and installing it from terminal using the command "wine PyxelEdit..." with the ... being the rest of the name of the installer.
-                            </p>
-                            <p class="mb-0">
                                 The final software I installed were 3 coding tools... kind of. The first one was <a href="https://code.visualstudio.com" class="blue" target="_blank" rel="noopener noreferrer">Visual Studio Code</a>. I do not think I need to talk more about VSCode, the two tools that I do need to talk about though are <a href="https://www.lexaloffle.com/pico-8.php" class="blue" target="_blank" rel="noopener noreferrer">Pico-8</a> and <a href="https://www.lexaloffle.com/picotron.php" class="blue" target="_blank" rel="noopener noreferrer">Picotron</a>! Both were created by <a href="https://www.lexaloffle.com/bbs/?tid=158414" class="blue" target="_blank" rel="noopener noreferrer">zep</a>, but what are they?
                            </p>
                            <p class="mb-0">
@@ -178,7 +198,7 @@
                            </p>
                     </div>
                 </div>
-                <div class="col-lg-6">
+                <div class="col-lg-6" >
                     <div class="row g-3 mb-4">
                         <img class="img-fluid bg-white w-100 mb-3" 
                             src="../img/pico8Example.png"
@@ -186,42 +206,40 @@
                         <h5>Example of Pico-8's pixelart interface</h5>
                     </div>
                 </div>
-                
                 <div class="col-lg-6">
-                    <div class="row g-3" >
+                    <div class="row wow fadeIn" >
                         <iframe src="/CSArticles/flyingswords/index.html" width="640" height="512" style="background-color: #222;"></iframe>
                         <h5>FlyingSwords the game I created using Pico-8</h5>
                     </div>
                 </div>
-                <div class="col-lg-6" >
-                        <div>
-                            <p class="mb-0">
-                                For example the very first version of <a href="https://www.celestegame.com"class="blue" target="_blank" rel="noopener noreferrer">Celeste</a> was created using Pico-8! And people in the community psuh the boundaries of what was thought possible every day!
-                            </p>
-                            <br>
+                <div class="col-lg-6" data-wow-delay="0.5s">
+                    <div> <!--class="row g-3 mb-4"-->
+                        <div> <!-- class="col-sm-8"-->
                            <p class="mb-0">
-                                Next to this text box there's the first game I tried creating using Pico-8. It is an attempt to replicate flappy bird, albeit not very good, but I did it to familiarize myself with the software. 
+                                For example the very first version of <a href="https://www.celestegame.com"class="blue" target="_blank" rel="noopener noreferrer">Celeste</a> was created using Pico-8! And people in the community psuh the boundaries of what was thought possible every day!
+                                <br>
+                                Next to this text box there's the first game I tried creating using Pico-8. It is an attempt to replicate flappy bird, albeit not very good, but I did it to familiarize myself with the software.
                             </p>
-                            <br>
                             <p class="mb-0">
                                 I created this game because when I found out about Pico-8, I was heavily debating the idea of pursuing video game creation as a carrer. Even if that is no longer the case, as I am now more interested in general electronics/robotics (as seen by some of my other posts), I think it is a great tool from which to learn basic programming concepts. And I have the hope to at some point soon make my own attempt at a physical Pico-8 console, which is something that has been seeing its rounds on the internet. 
                             </p>
                             <br>
                             <p class="mb-0">
-                                Picotron on the other hand is a fantasy workstation. Like Pico-8, we can say that it is an emulator of an older computer that also never existed. Whilst Pico-8 is primarily used for making games, Picotron has access to more resources, and thus one can use it for other things such as creating 3D drawings/animations; albeit still with the limitations of reduced hardware. 
+                                <a href="https://www.lexaloffle.com/picotron.php" class="blue" target="_blank" rel="noopener noreferrer">Picotron</a> on the other hand is a fantasy workstation. Like Pico-8, we can say that it is an emulator of an older computer that also never existed. Whilst Pico-8 is primarily used for making games, Picotron has access to more resources, and thus one can use it for other things such as creating 3D drawings/animations; albeit still with the limitations of reduced hardware. 
                            </p>
                         </div>
                     </div>
+                </div>
+
                 <p class="mb-0">
                                 Concluding, even if my goal is no longer to make videogames, I am happy that I was able to give this laptop a second life. A lot of what I have done in my life so far has been using older hardware, and whenever I find something that I no longer use as much, I try to always think of how to find a new use for it. Because at the end of the day, we can sometimes be surprised by what might no longer "be of use". <br></br>However I think it should come as no surprise, that even if this laptop I repurposed is meant as a place to develop "fantasy software", I did write/coded the HTML for this entire post on it, which means that there are other use cases for it that I am hoping to explore soon!
                             </p>
-             <!-- Main thing ends here-->
+            </div> <!-- Main thing ends here-->
         </div>
     </div>
     <!-- Article End -->
 
-
-    <!-- Footer Start -->
+ <!-- Footer Start -->
     <div class="container-fluid bg-dark footer mt-5 py-5  " >
         <div class="container py-5">
             <div class="row g-5">
@@ -233,8 +251,6 @@
                     <p class="mb-2"><i class="fa fa-envelope text blue me-3"></i>conradoplemes@gmail.com <br>
                         penalemesc@carleton.edu</p>
                     <div class="d-flex pt-3">
-                        <!-- <a class="btn btn-square btn-primary rounded-circle me-2" href=""><i class="fab fa-discord"></i></a>
-                            <a class="btn btn-square btn-primary rounded-circle me-2" href=""><i class="fab fa-facebook-f"></i></a> -->
                         <a class="btn btn-square btn-primary rounded-circle me-2"
                             href="https://www.instagram.com/_conrado_l/" target="Instagram" title="Instagram"><i
                                 class="fab fa-instagram"></i></a>
@@ -257,20 +273,10 @@
                     <a class="btn btn-link" href="../about.html">About Me</a>
                     <a class="btn btn-link" href="../csProjects.html">CS Projects!</a>
                     <a class="btn btn-link" href="../photography.html">Photography</a>
-                    <!--<a class="btn btn-link" href="">Terms & Condition</a>
-                <a class="btn btn-link" href="">Support</a> -->
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <img src="../img/logoBig.webp" alt="Logo for website but bigger and easier to read">
                 </div>
-                <!-- <div class="col-lg-3 col-md-6">
-                        <h4 class="text-primary mb-4">Newsletter</h4>
-                        <p>Join my Newsletter so you can find out all about me!</p>
-                        <div class="position-relative w-100">
-                            <input class="form-control bg-transparent w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
-                            <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
-                        </div>
-                    </div> -->
             </div>
         </div>
     </div>
